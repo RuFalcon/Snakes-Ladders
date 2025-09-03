@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/joystick.mp3-e7acbd87f6f525eb6daf244243d52b45.mp3str"
+
+[deps]
+
+source_file="res://sound/joystick.mp3"
+dest_files=[ "res://.import/joystick.mp3-e7acbd87f6f525eb6daf244243d52b45.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

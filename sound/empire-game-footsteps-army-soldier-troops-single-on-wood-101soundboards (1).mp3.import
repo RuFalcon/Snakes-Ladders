@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/empire-game-footsteps-army-soldier-troops-single-on-wood-101soundboards (1).mp3-c1664dbd23f9d68b3baabc0f0d06f400.mp3str"
+
+[deps]
+
+source_file="res://sound/empire-game-footsteps-army-soldier-troops-single-on-wood-101soundboards (1).mp3"
+dest_files=[ "res://.import/empire-game-footsteps-army-soldier-troops-single-on-wood-101soundboards (1).mp3-c1664dbd23f9d68b3baabc0f0d06f400.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

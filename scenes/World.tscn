@@ -1,0 +1,381 @@
+[gd_scene load_steps=29 format=2]
+
+[ext_resource path="res://scenes/Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scripts/GameManager.gd" type="Script" id=2]
+[ext_resource path="res://sprites/snakes ladders.png" type="Texture" id=3]
+[ext_resource path="res://scenes/Ladder.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/Snake.tscn" type="PackedScene" id=5]
+[ext_resource path="res://scenes/Finish.tscn" type="PackedScene" id=6]
+[ext_resource path="res://sound/268238-DICE_on_Hard_Wood-Throw_and_Roll_-Metal-2_Two_Dice-v1.wav" type="AudioStream" id=7]
+[ext_resource path="res://sprites/GreenButton.png" type="Texture" id=8]
+[ext_resource path="res://sprites/dice (6).png" type="Texture" id=9]
+[ext_resource path="res://sprites/background.jpg" type="Texture" id=10]
+[ext_resource path="res://fonts/TOYZ.ttf" type="DynamicFontData" id=11]
+[ext_resource path="res://sprites/RedButton.png" type="Texture" id=12]
+[ext_resource path="res://sprites/dice (1).png" type="Texture" id=13]
+[ext_resource path="res://sprites/dice (2).png" type="Texture" id=14]
+[ext_resource path="res://sprites/dice (3).png" type="Texture" id=15]
+[ext_resource path="res://sprites/dice (4).png" type="Texture" id=16]
+[ext_resource path="res://sprites/dice (5).png" type="Texture" id=17]
+[ext_resource path="res://sound/joystick.mp3" type="AudioStream" id=18]
+[ext_resource path="res://sound/empire-game-footsteps-army-soldier-troops-single-on-wood-101soundboards (1).mp3" type="AudioStream" id=19]
+[ext_resource path="res://sprites/pause_button.png" type="Texture" id=20]
+[ext_resource path="res://sprites/sound_on_button.png" type="Texture" id=21]
+[ext_resource path="res://scripts/PauseButton.gd" type="Script" id=22]
+[ext_resource path="res://scripts/SoundButton.gd" type="Script" id=23]
+
+[sub_resource type="StreamTexture" id=4]
+flags = 4
+
+[sub_resource type="StreamTexture" id=5]
+flags = 4
+
+[sub_resource type="DynamicFont" id=2]
+size = 40
+outline_size = 2
+outline_color = Color( 0, 0.333333, 0.00784314, 1 )
+use_filter = true
+font_data = ExtResource( 11 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 32
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+use_filter = true
+font_data = ExtResource( 11 )
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 31.5, 31.5 )
+
+[node name="World" type="Node2D"]
+script = ExtResource( 2 )
+dice_1 = ExtResource( 9 )
+dice_2 = ExtResource( 13 )
+dice_3 = ExtResource( 14 )
+dice_4 = ExtResource( 15 )
+dice_5 = ExtResource( 16 )
+dice_6 = ExtResource( 17 )
+button_normal_texture_en = SubResource( 4 )
+button_disabled_texture_en = SubResource( 5 )
+
+[node name="Control" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Background" type="TextureRect" parent="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 10 )
+
+[node name="Title" type="Label" parent="Control"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = 845.0
+margin_top = 33.0
+margin_right = 1267.0
+margin_bottom = 98.0
+custom_colors/font_color = Color( 0.913725, 0.866667, 0.0470588, 1 )
+custom_colors/font_outline_modulate = Color( 0.913725, 0.866667, 0.0470588, 1 )
+custom_colors/font_color_shadow = Color( 0.913725, 0.866667, 0.0470588, 1 )
+custom_fonts/font = SubResource( 2 )
+text = "Ход игрока №1"
+align = 1
+valign = 1
+
+[node name="DiceImage" type="TextureRect" parent="Control"]
+margin_left = 965.0
+margin_top = 246.0
+margin_right = 1165.0
+margin_bottom = 446.0
+rect_scale = Vector2( 1e-05, 1e-05 )
+rect_pivot_offset = Vector2( 101, 100 )
+texture = ExtResource( 9 )
+expand = true
+
+[node name="DiceButton" type="TextureButton" parent="Control"]
+margin_left = 915.0
+margin_top = 572.0
+margin_right = 1215.0
+margin_bottom = 696.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource( 8 )
+texture_disabled = ExtResource( 12 )
+expand = true
+
+[node name="DiceButtonLabel" type="Label" parent="Control/DiceButton"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_fonts/font = SubResource( 3 )
+text = "БРОСИТЬ
+КУБИК"
+align = 1
+valign = 1
+
+[node name="Board" type="Sprite" parent="."]
+position = Vector2( 494, 360 )
+texture = ExtResource( 3 )
+
+[node name="Enemy" parent="." instance=ExtResource( 1 )]
+position = Vector2( 141, 648 )
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 141, 648 )
+
+[node name="lifts" type="Node2D" parent="."]
+
+[node name="lift" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift"]
+position = Vector2( 782.5, 648.5 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift2" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift2"]
+position = Vector2( 205, 584 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift3" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift3"]
+position = Vector2( 782, 520 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift4" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift4"]
+position = Vector2( 205, 456 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift5" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift5"]
+position = Vector2( 782, 392 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift6" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift6"]
+position = Vector2( 205, 328 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift7" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift7"]
+position = Vector2( 782, 264 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift8" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift8"]
+position = Vector2( 205, 200 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="lift9" type="Area2D" parent="lifts" groups=["lifts"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lifts/lift9"]
+position = Vector2( 782, 137 )
+scale = Vector2( 0.8, 0.8 )
+shape = SubResource( 1 )
+
+[node name="ladders" type="Node2D" parent="."]
+
+[node name="Ladder" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 205, 648 )
+target_position = Vector2( 334, 456 )
+ladder_number = 1
+
+[node name="Ladder2" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 398, 648 )
+target_position = Vector2( 590, 584 )
+ladder_number = 2
+
+[node name="Ladder3" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 718, 648 )
+target_position = Vector2( 782, 456 )
+ladder_number = 3
+
+[node name="Ladder4" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 205, 520 )
+target_position = Vector2( 270, 392 )
+multiplier = 1
+ladder_number = 4
+
+[node name="Ladder5" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 654, 520 )
+target_position = Vector2( 398, 136 )
+multiplier = 1
+ladder_number = 5
+
+[node name="Ladder6" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 462, 456 )
+target_position = Vector2( 398, 392 )
+ladder_number = 6
+
+[node name="Ladder7" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 782, 328 )
+target_position = Vector2( 590, 264 )
+ladder_number = 7
+
+[node name="Ladder8" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 782, 200 )
+target_position = Vector2( 782, 72 )
+multiplier = 1
+ladder_number = 8
+
+[node name="Ladder9" parent="ladders" instance=ExtResource( 4 )]
+position = Vector2( 205, 200 )
+target_position = Vector2( 206, 72 )
+multiplier = 1
+ladder_number = 9
+
+[node name="snakes" type="Node2D" parent="."]
+
+[node name="Snake" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 462, 584 )
+target_position = Vector2( 526, 648 )
+animation_time = 1.0
+
+[node name="Snake2" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 590, 392 )
+target_position = Vector2( 526, 520 )
+multiplier = 1
+animation_time = 1.0
+
+[node name="Snake3" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 718, 392 )
+target_position = Vector2( 782, 584 )
+animation_time = 1.0
+
+[node name="Snake4" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 462, 328 )
+target_position = Vector2( 654, 328 )
+multiplier = 1
+animation_time = 1.0
+
+[node name="Snake5" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 270, 264 )
+target_position = Vector2( 270, 584 )
+animation_time = 1.0
+
+[node name="Snake6" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 398, 264 )
+target_position = Vector2( 205, 328 )
+animation_time = 1.0
+
+[node name="Snake7" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 590, 136 )
+target_position = Vector2( 398, 520 )
+multiplier = 1
+animation_time = 1.0
+
+[node name="Snake8" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 654, 72 )
+target_position = Vector2( 654, 200 )
+multiplier = 1
+animation_time = 1.0
+
+[node name="Snake9" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 526, 72 )
+target_position = Vector2( 526, 200 )
+multiplier = 1
+animation_time = 1.0
+
+[node name="Snake10" parent="snakes" instance=ExtResource( 5 )]
+position = Vector2( 334, 72 )
+target_position = Vector2( 334, 200 )
+multiplier = 1
+animation_time = 1.0
+
+[node name="Finish" parent="." instance=ExtResource( 6 )]
+position = Vector2( 205, 74 )
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="sounds" type="Node2D" parent="."]
+
+[node name="DiceSound" type="AudioStreamPlayer2D" parent="sounds"]
+stream = ExtResource( 7 )
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="sounds"]
+stream = ExtResource( 18 )
+
+[node name="WalkSound" type="AudioStreamPlayer2D" parent="sounds"]
+stream = ExtResource( 19 )
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="."]
+margin_left = 30.0
+margin_top = 24.0
+margin_right = 130.0
+margin_bottom = 257.0
+custom_constants/separation = 16
+
+[node name="PauseButton" type="TextureButton" parent="ButtonsContainer"]
+pause_mode = 2
+margin_right = 100.0
+margin_bottom = 100.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource( 20 )
+script = ExtResource( 22 )
+
+[node name="SoundButton" type="TextureButton" parent="ButtonsContainer"]
+margin_top = 116.0
+margin_right = 100.0
+margin_bottom = 245.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource( 21 )
+script = ExtResource( 23 )
+
+[connection signal="pressed" from="Control/DiceButton" to="." method="_on_DiceButton_pressed"]
+[connection signal="ladder_animation" from="ladders/Ladder" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder2" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder2" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder3" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder3" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder4" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder4" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder5" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder5" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder6" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder6" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder7" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder7" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder8" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder8" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="ladder_animation" from="ladders/Ladder9" to="." method="_on_Ladder_ladder_animation"]
+[connection signal="ladder_animation_completed" from="ladders/Ladder9" to="." method="_on_Ladder_ladder_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake2" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake2" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake3" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake3" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake4" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake4" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake5" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake5" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake6" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake6" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake7" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake7" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake8" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake8" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake9" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake9" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="snake_animation" from="snakes/Snake10" to="." method="_on_Snake_snake_animation"]
+[connection signal="snake_animation_completed" from="snakes/Snake10" to="." method="_on_Snake_snake_animation_completed"]
+[connection signal="finish" from="Finish" to="." method="_on_Finish_finish"]
+[connection signal="pressed" from="ButtonsContainer/PauseButton" to="ButtonsContainer/PauseButton" method="_on_PauseButton_pressed"]
+[connection signal="pressed" from="ButtonsContainer/SoundButton" to="ButtonsContainer/SoundButton" method="_on_SoundButton_pressed"]
+
+[editable path="Enemy"]
+[editable path="Player"]
